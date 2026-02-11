@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(chmod:*)",
+      "Bash(pip --version:*)",
+      "Bash(python3:*)",
+      "Bash(pip install:*)",
+      "WebFetch(domain:gist.githubusercontent.com)"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+downloaded-pdfs/
+extracted-images/
+__pycache__/
+.venv/
