@@ -5,7 +5,10 @@
       "Bash(pip --version:*)",
       "Bash(python3:*)",
       "Bash(pip install:*)",
-      "WebFetch(domain:gist.githubusercontent.com)"
+      "WebFetch(domain:gist.githubusercontent.com)",
+      "Bash(grep:*)",
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__plugin_playwright_playwright__browser_take_screenshot"
     ]
   }
 }
