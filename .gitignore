@@ -2,3 +2,5 @@ downloaded-pdfs/
 extracted-images/
 __pycache__/
 .venv/
+.playwright-mcp/
+.DS_Store

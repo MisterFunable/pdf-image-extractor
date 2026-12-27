@@ -76,7 +76,7 @@ python3 extract-images.py --input-dir my-pdfs --output-dir my-images
 | `--input-dir` | `downloaded-pdfs` | Source PDF directory |
 | `--output-dir` | `extracted-images` | Destination image directory |
 
-The script is idempotent — it skips images that already exist. Delete an output file to re-extract it.
+The script is idempotent — it skips images that already exist. Delete an output file to re-extract it. Images from other pages are saved as `<name>-page2.png`, and so on.
 
 ### Cleanup
 

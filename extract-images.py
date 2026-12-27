@@ -126,7 +126,9 @@ def main():
 
     for pdf_path in pdfs:
         stem = pdf_path.stem
-        out_path = output_dir / f"{stem}.{fmt}"
+        # Other pages get their own name, or page 1's image would count as done
+        suffix = "" if args.page == 1 else f"-page{args.page}"
+        out_path = output_dir / f"{stem}{suffix}.{fmt}"
 
         if out_path.exists():
             skipped += 1

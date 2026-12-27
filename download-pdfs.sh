@@ -11,17 +11,12 @@ echo "Downloading Metal Build PDFs to: $OUTPUT_DIR"
 echo "============================================="
 
 # Count total
-TOTAL=$(python3 -c "import json; data=json.load(open('$JSON_FILE')); print(len(data))")
+TOTAL=$(python3 -c "import json, sys; data=json.load(open(sys.argv[1])); print(len(data))" "$JSON_FILE")
 COUNT=0
 SKIPPED=0
 FAILED=0
 
-python3 -c "
-import json, sys
-data = json.load(open('$JSON_FILE'))
-for item in data:
-    print(item['name'] + '\t' + item['pdf'])
-" | while IFS=$'\t' read -r NAME URL; do
+while IFS=$'\t' read -r NAME URL; do
     COUNT=$((COUNT + 1))
 
     # Sanitize filename: replace problematic chars with underscores
@@ -43,20 +38,26 @@ for item in data:
     fi
 
     echo "[$COUNT/$TOTAL] Downloading: $NAME"
-    curl -sS -L -o "$FILEPATH" "$URL"
-
-    if [[ $? -eq 0 && -s "$FILEPATH" ]]; then
+    # Save under a temporary name, so an interrupted download or an error page
+    # is never taken for a finished PDF
+    if curl -fsSL -o "$FILEPATH.part" "$URL" && [[ "$(head -c 4 "$FILEPATH.part")" == "%PDF" ]]; then
+        mv "$FILEPATH.part" "$FILEPATH"
         echo "         -> Saved: $FILENAME"
     else
         echo "         -> FAILED: $NAME"
-        rm -f "$FILEPATH"
+        rm -f "$FILEPATH.part"
         FAILED=$((FAILED + 1))
     fi
 
     # Small delay to be polite to the server
     sleep 0.5
-done
+done < <(python3 -c "
+import json, sys
+for item in json.load(open(sys.argv[1])):
+    print(item['name'] + '\t' + item['pdf'])
+" "$JSON_FILE")
 
 echo ""
 echo "============================================="
-echo "Done!"
+echo "Done: $SKIPPED skipped, $FAILED failed"
+[[ $FAILED -eq 0 ]]
