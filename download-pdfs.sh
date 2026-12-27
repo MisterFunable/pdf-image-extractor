@@ -24,9 +24,9 @@ while IFS=$'\t' read -r NAME URL; do
     FILENAME="${SAFE_NAME}.pdf"
     FILEPATH="$OUTPUT_DIR/$FILENAME"
 
-    # Skip local/relative paths
-    if [[ "$URL" != http* ]]; then
-        echo "[$COUNT/$TOTAL] SKIP (local path): $NAME"
+    # Skip local paths, and plain http, which anyone on the way can change
+    if [[ "$URL" != https://* ]]; then
+        echo "[$COUNT/$TOTAL] SKIP (not an https address): $NAME"
         SKIPPED=$((SKIPPED + 1))
         continue
     fi
@@ -40,7 +40,8 @@ while IFS=$'\t' read -r NAME URL; do
     echo "[$COUNT/$TOTAL] Downloading: $NAME"
     # Save under a temporary name, so an interrupted download or an error page
     # is never taken for a finished PDF
-    if curl -fsSL -o "$FILEPATH.part" "$URL" && [[ "$(head -c 4 "$FILEPATH.part")" == "%PDF" ]]; then
+    if curl -fsSL --proto "=https" --proto-redir "=https" --connect-timeout 20 --retry 2 --max-filesize 200M \
+        -o "$FILEPATH.part" -- "$URL" && [[ "$(head -c 4 "$FILEPATH.part")" == "%PDF" ]]; then
         mv "$FILEPATH.part" "$FILEPATH"
         echo "         -> Saved: $FILENAME"
     else

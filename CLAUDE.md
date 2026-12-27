@@ -12,10 +12,11 @@ A Python script that extracts the largest embedded image from a given page of PD
 make install    # pip install -r requirements.txt
 make download   # bash download-pdfs.sh (fetches PDFs to downloaded-pdfs/)
 make extract    # python3 extract-images.py (extracts to extracted-images/)
+make test       # pytest
 make all        # full pipeline: install → download → extract
 ```
 
-There are no tests. Verification is visual — check the extracted PNGs.
+`make test` runs the tests (needs `pip install pytest`). They cover picking the image, the page option and the download script, not how CMYK colors look: check the extracted PNGs for that.
 
 ## Architecture
 

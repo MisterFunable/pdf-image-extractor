@@ -22,7 +22,7 @@ About 15% of these PDFs store their images in CMYK color space (intended for pri
 
 ## Technologies Used
 
-- **Python 3** — Script runtime
+- **Python 3.11 or later** — Script runtime
 - **pikepdf** — PDF object-level access and image extraction
 - **Pillow** — Image decoding, CMYK→RGB conversion via ICC profiles
 - **Bash** — PDF download helper script
